@@ -1,0 +1,12 @@
+{
+  "name": "olivebio-homepage",
+  "private": true,
+  "description": "OliveBio team homepage — static site (GitHub Pages) + Supabase",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1 -d public",
+    "v:status": "node scripts/version.js status",
+    "v:start": "node scripts/version.js start",
+    "v:save": "node scripts/version.js save",
+    "v:restore": "node scripts/version.js restore"
+  }
+}
