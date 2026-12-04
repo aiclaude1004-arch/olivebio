@@ -14,6 +14,19 @@ npm run v:save -- patch "바뀐 내용"        # 3. 다음 버전으로 저장 (
 npm run v:restore -- v.1.1.3              # (필요할 때) 예전 버전으로 되돌리기
 ```
 
+저장한 버전을 **사이트에 반영**하려면 GitHub에 push합니다(1~2분 뒤 자동 배포):
+
+```bash
+git status                                 # 바뀐 파일 확인
+git add public version-collection          # 고친 파일만 골라서 (git add -A 금지)
+git commit -m "v.X.Y.Z: 바뀐 내용"
+git push
+```
+
+- 커밋 전에 `.env`·키 파일이 섞이지 않았는지 확인하세요(규칙: `/home/ubuntu/CLAUDE.md`).
+- 사이트: https://aiclaude1004-arch.github.io/olivebio/ · 저장소: https://github.com/aiclaude1004-arch/olivebio
+- push 키는 임상민 계정에만 있습니다. 다른 계정에서 push가 안 되면 임상민에게 부탁하거나 저장소 Collaborator로 초대받으세요.
+
 - **고치는 파일은 `public/index.html` 하나뿐**입니다. `version-collection/`의 파일은 기록이라 고치지 않습니다(읽기 전용).
 - 버전 기록: [version-collection/CHANGELOG.md](version-collection/CHANGELOG.md)
 - 사진은 `public/img/`에 **새 파일로 추가**만 합니다(예전 버전이 기존 사진을 참조).

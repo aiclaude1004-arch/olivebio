@@ -22,7 +22,21 @@
    - `minor` 새 기능·새 섹션·구조 변경 (v.1.2.1 → v.1.3.0)
    - `major` 전면 개편 (v.1.2.1 → v.2.0.0)
    - 스냅샷 생성, CHANGELOG 기록(날짜·작업자 자동), 작업 중 표시 해제를 한 번에 합니다.
-6. 끝나면 사용자에게 **새 버전 번호와 바뀐 내용**을 알려 줍니다.
+6. **사이트에 반영 (commit + push)**: `v:save`만으로는 사이트가 바뀌지 않습니다. GitHub `main`에 push하면 GitHub Actions가 `public/`을 자동 배포합니다(1~2분).
+   ```bash
+   git status                                   # 무엇이 바뀌었는지 먼저 보기
+   git add public version-collection            # 고친 파일만 골라서 (README.md 등을 고쳤으면 함께)
+   # ↓ 커밋 전에 /home/ubuntu/CLAUDE.md 2~4번 비밀값 점검을 하고 결과를 한 줄로 알립니다
+   git commit -m "v.X.Y.Z: 바뀐 내용 한 줄"
+   git push
+   ```
+   - `git add -A` / `git add .`는 쓰지 않습니다. `.env`, `data/`가 올라가면 안 됩니다.
+   - push 후 Actions 실행이 성공했는지, 사이트가 열리는지 확인합니다. (실패하면 저장소의 **Actions** 탭에서 원인 확인)
+   - **push 권한**: 이 서버의 push 키(SSH 별칭 `github-olivebio`)는 임상민 계정에만 있습니다. 다른 팀원 계정에서 push가 거부되면 → 임상민에게 push를 부탁하거나, 저장소 Collaborator로 초대받아 본인 키를 등록합니다. 키·토큰을 파일로 복사해 나눠 쓰지 않습니다.
+   - 다른 팀원 계정에서 처음 `git`을 쓸 때 "dubious ownership" 오류가 나면: `git config --global --add safe.directory /home/ubuntu/projects/OliveBio-Hompage`
+7. 끝나면 사용자에게 **새 버전 번호, 바뀐 내용, 사이트 반영 여부**를 알려 줍니다.
+
+- 저장소: https://github.com/aiclaude1004-arch/olivebio · 사이트: https://aiclaude1004-arch.github.io/olivebio/
 
 - 시안(실험)을 여러 개 만들 때도 시안마다 `v:save` 해서 번호를 남깁니다. 마음에 드는 시안으로 돌아가려면 `npm run v:restore -- v.X.Y.Z`.
 - 사용자가 버전 번호를 직접 지정하면 그 지시를 따르되, 그 경우에도 스냅샷·CHANGELOG 형식은 위와 같게 맞춥니다.
