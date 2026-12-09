@@ -119,9 +119,8 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.3;font-weight:700;letter-spaci
 .intro-label{font-size:12.5px;letter-spacing:.08em;color:var(--olive);margin:18px 0 8px}
 .intro{white-space:pre-wrap;padding:16px 18px;border-radius:12px;background:var(--ivory);border-left:3px solid var(--olive-l);font-size:15px;color:#3b3f31;min-height:120px}
 .intro.blank{color:var(--muted);font-style:italic;border:1px dashed var(--line);background:none}
-.msite{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:600;color:var(--olive);border-bottom:1px solid transparent;transition:border-color .2s}
-.msite span{font-size:12px;font-weight:600;color:var(--paper);background:var(--olive);padding:1px 8px;border-radius:999px}
-.msite:hover{border-bottom-color:currentColor}
+.msite{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--paper);background:var(--olive);padding:5px 14px;border-radius:999px;transition:background .2s,transform .2s}
+.msite:hover{background:var(--olive-d);transform:translateY(-1px)}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px;max-width:880px}
 .shots .pic img{aspect-ratio:3/4;object-fit:cover}
 .pic{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--paper);transition:transform .2s}
@@ -356,7 +355,8 @@ html[data-mode="dev"] .avatar{color:#041004;box-shadow:0 0 0 4px var(--sage),var
 html[data-mode="dev"] .card:nth-child(2) .avatar{box-shadow:0 0 0 4px var(--terra-l),0 0 8px rgba(255,176,0,.45)}
 html[data-mode="dev"] .chip{background:var(--sage);color:var(--olive-d);border-radius:4px}
 html[data-mode="dev"] .intro{color:var(--ink);background:#09100B}
-html[data-mode="dev"] .msite span{color:#041004;border-radius:4px}
+html[data-mode="dev"] .msite{color:#041004;border-radius:4px;box-shadow:var(--glow)}
+html[data-mode="dev"] .msite:hover{background:var(--olive-d)}
 html[data-mode="dev"] .mascot,html[data-mode="dev"] .pthumb{background:radial-gradient(circle at 50% 45%,rgba(140,255,110,.22) 0 32%,#09100B 74%);box-shadow:inset 0 0 0 1px var(--line)}
 html[data-mode="dev"] .mascot img,html[data-mode="dev"] .pthumb img{filter:drop-shadow(0 0 12px rgba(74,246,38,.45))}
 html[data-mode="dev"] .mascot figcaption{font-family:inherit;border-radius:4px;color:var(--olive);background:#050906}
@@ -624,7 +624,7 @@ const CONTENT = {
   // site: (선택) 개인 홈페이지 주소 — 있으면 카드에 링크가 생깁니다
   team: [
     { slug: "junhyeok", name: "김준혁", en: "Kim Junhyeok", initial: "김", affil: "가톨릭대학교 바이오메디컬화학공학과 21학번", intro: "" },
-    { slug: "sangmin",  name: "임상민", en: "Lim Sangmin",  initial: "임", affil: "가톨릭대학교 바이오메디컬화학공학과 21학번", intro: "안녕하세요, 팀에서 기술력을 맡고 있습니다.", site: "https://curvemin.github.io/" },
+    { slug: "sangmin",  name: "임상민", en: "Lim Sangmin",  initial: "임", affil: "가톨릭대학교 바이오메디컬화학공학과 21학번", intro: "안녕하세요, 팀에서 기술력을 맡고 있습니다.\n\nQ. 개발자들은 왜 다크 모드를 좋아할까요?\nA. 밝으면 버그(bug)가 꼬이거든요. 🐛", site: "https://curvemin.github.io/" },
     { slug: "seongwon", name: "박성원", en: "Park Seongwon", initial: "박", affil: "가톨릭대학교 바이오메디컬화학공학과 21학번", intro: "" }
   ],
   teamPhoto: { src: "img/team-group.webp", alt: "OliveBio 팀원 세 명이 숨길 포스터 앞에서 찍은 단체 사진",
@@ -696,7 +696,7 @@ const CONTENT_EN = {
   projectAlias: { "숨길": "SoomGil" },   // 메인 문구의 프로젝트명을 영어 모드에서 바꿔 보여 줌
   team: [
     { name: "Junhyeok Kim", en: "김준혁", initial: "K", affil: "Biomedical-Chemical Engineering, The Catholic University of Korea · entered 2021" },
-    { name: "Sangmin Lim",  en: "임상민", initial: "L", affil: "Biomedical-Chemical Engineering, The Catholic University of Korea · entered 2021", intro: "Hello, I'm in charge of the team's technical work." },
+    { name: "Sangmin Lim",  en: "임상민", initial: "L", affil: "Biomedical-Chemical Engineering, The Catholic University of Korea · entered 2021", intro: "Hello, I'm in charge of the team's technical work.\n\nQ. Why do programmers prefer dark mode?\nA. Because light attracts bugs. 🐛" },
     { name: "Seongwon Park", en: "박성원", initial: "P", affil: "Biomedical-Chemical Engineering, The Catholic University of Korea · entered 2021" }
   ],
   teamPhoto: { alt: "The three OliveBio members standing in front of the SoomGil poster" },
@@ -835,7 +835,7 @@ function renderTeam() {
       h("div", { class: "intro-label" }, t("자유 소개", "In my own words")),
       h("div", { class: "intro" + (m.intro ? "" : " blank") }, m.intro || t("아직 작성 전입니다. 하고 싶은 이야기를 자유롭게 적어 주세요.", "Not written yet.")),
       m.site && h("a", { class: "msite", href: m.site, target: "_blank", rel: "noopener" },
-        h("span", {}, t("개인 홈페이지", "Personal site")), " " + m.site.replace(/^https?:\/\//, "").replace(/\/$/, "") + " ↗"))));
+        t("개인 홈페이지", "Personal site"), " ↗"))));
   if (refreshPhoto) refreshPhoto();
 }
 
