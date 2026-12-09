@@ -3,7 +3,7 @@
 `public/index.html`이 실제로 배포되는 파일이고, 이 폴더는 버전별 스냅샷(읽기 전용 기록)입니다. 각 파일은 그대로 열어 볼 수 있습니다(사진은 `../public/img/` 참조).
 **이 표는 직접 고치지 말고 `npm run v:save`로 추가하세요.** 규칙은 프로젝트 루트의 `CLAUDE.md` / `README.md`를 보세요.
 
-현재 `public/index.html` = **v.1.3.3** (자동 갱신: scripts/version.js)
+현재 `public/index.html` = **v.1.3.4** (자동 갱신: scripts/version.js)
 
 | 버전 | 날짜 | 작업자 | 내용 |
 |---|---|---|---|
@@ -17,3 +17,4 @@
 | v.1.3.1 | 2026-12-09 | sangmin | Team 임상민 자유 소개 작성(한/EN: '안녕하세요, 팀에서 기술력을 맡고 있습니다.') + 카드에 개인 홈페이지 링크(curvemin.github.io) 추가 — CONTENT.team[].site 필드 |
 | v.1.3.2 | 2026-12-09 | sangmin | Team 임상민: 홈페이지 링크를 주소 없이 '개인 홈페이지 ↗' 버튼으로, 자유 소개에 다크 모드 농담(Q&A, 한/EN) 추가 |
 | v.1.3.3 | 2026-12-09 | sangmin | Team 임상민 학과에 바이오메디컬소프트웨어학과 추가(한/EN: Biomedical Software) — 카드·사진 말풍선 |
+| v.1.3.4 | 2026-12-09 | sangmin | Team 임상민: 바이오메디컬소프트웨어학과 '복수전공'으로 표기, 다크 모드 농담을 Q&A 대신 소개 문장 속에 자연스럽게(한/EN) |
